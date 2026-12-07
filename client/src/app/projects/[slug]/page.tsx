@@ -40,6 +40,10 @@ interface ProjectNode {
   };
   projectFields: {
     fieldGroupName: string;
+    heroSection?: {
+      primaryCatText?: string | null;
+      primaryCtaLink?: string | null;
+    };
     specifications: {
       coverageArea: string;
       fieldGroupName: string;
@@ -118,6 +122,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   }
 
   const allProjects = allProjectsData?.projects?.nodes || [];
+  const primaryCtaText = project.projectFields?.heroSection?.primaryCatText?.trim();
+  const primaryCtaLink = project.projectFields?.heroSection?.primaryCtaLink?.trim();
 
   const relatedProjects = allProjects
     .filter((p) => p.slug !== slug)
@@ -144,8 +150,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       title={project.title}
       subtitle={`Professional electrical project completed in ${project.projectFields?.specifications?.coverageArea || 'Puget Sound'} with precision and quality workmanship.`}
       backgroundImage={project.featuredImage?.node?.sourceUrl || 'https://images.unsplash.com/photo-1603796826034-2a34491c3b2e?w=1920&h=1080&fit=crop'}
-      primaryButtonText="View Project Details"
-      primaryButtonHref="#details"
+      primaryButtonText={primaryCtaText && primaryCtaLink ? primaryCtaText : undefined}
+      primaryButtonHref={primaryCtaText && primaryCtaLink ? primaryCtaLink : undefined}
       contentTitle="Project Overview"
       content={project.projectFields?.mainContentSection || 'This project showcases our commitment to excellence in electrical services.'}
       specifications={[
